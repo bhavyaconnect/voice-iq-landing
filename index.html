@@ -44,7 +44,7 @@
 
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="wordmark" href="#" aria-label="Voice-IQ home">Voice<span class="wordmark-iq">IQ</span><span class="brand-divider"></span><span class="parent-brand">Health<span>|</span>OS<span class="brand-ai">.ai</span></span></a>
+      <a class="wordmark" href="#" aria-label="Voice-IQ home"><img class="brand-logo" src="./Voice%20IQ%20no%20background.png" width="932" height="70" alt="Voice IQ — a product by HealthOS.ai"></a>
       <button class="menu-toggle" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false"><span></span><span></span></button>
       <nav id="main-nav" aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#workflow">How it works</a><a href="#intelligence">Call intelligence</a><a href="#faqs">FAQs</a></nav>
       <a class="button button-small nav-demo" href="#contact">Book a walkthrough</a>
@@ -62,16 +62,30 @@
         <div class="hero-notes"><span><svg class="icon"><use href="#i-check"/></svg>24/7 AI call handling</span><span><svg class="icon"><use href="#i-check"/></svg>Hindi + English</span><span><svg class="icon"><use href="#i-check"/></svg>Built for hospitals</span></div>
       </div>
       <div class="hero-visual" aria-label="Illustrative patient appointment workflow">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="call-window">
-          <div class="window-top"><span class="mini-brand"><svg class="icon"><use href="#i-phone"/></svg> Voice IQ</span><span class="demo-label">ILLUSTRATIVE WORKFLOW</span></div>
-          <div class="call-identity"><div class="voice-avatar"><svg class="icon"><use href="#i-headset"/></svg></div><p>Here for the next patient.<span>Hospital AI receptionist</span></p></div>
+        <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+        <div class="call-window" id="call-demo">
+          <div class="window-top"><span class="mini-brand"><svg class="icon"><use href="#i-phone"/></svg> A patient call, connected.</span><span class="demo-label">ILLUSTRATIVE DEMO</span></div>
+          <div class="call-identity"><div class="voice-avatar"><svg class="icon"><use href="#i-headset"/></svg></div><p>Meet your next front desk.<span>Priya · Hospital AI receptionist</span></p><span class="call-status"><span></span> Demo call</span></div>
           <div class="waveform" aria-hidden="true"></div>
-          <div class="conversation"><div class="bubble patient"><span>PATIENT</span>“कल cardiologist की appointment मिल सकती है?”</div><div class="bubble assistant"><span>VOICE IQ</span>“ज़रूर। पहले doctor की availability check कर लेते हैं।”</div></div>
-          <div class="workflow-check"><span class="check-circle"><svg class="icon"><use href="#i-check"/></svg></span><div>Availability checked<span>Doctor schedule · leave · open slots</span></div><svg class="icon"><use href="#i-calendar"/></svg></div>
-          <div class="window-footer"><span>Understand</span><i></i><span>Verify</span><i></i><span class="mint">Confirm</span></div>
+          <div class="conversation-label"><span>THE CONVERSATION</span><span id="demo-progress">Patient enquiry</span></div>
+          <div class="conversation" id="demo-messages" tabindex="0" aria-label="Example patient conversation">
+            <div class="bubble patient" data-message="0"><span>PATIENT</span><p lang="hi">कल cardiology में दो बजे की appointment मिल सकती है?</p></div>
+            <div class="bubble assistant" data-message="1"><span>PRIYA · VOICE IQ</span><p lang="hi">जी, दोपहर दो बजे का समय खाली है। Appointment किसके नाम से करनी है?</p></div>
+            <div class="bubble patient" data-message="2"><span>PATIENT</span><p lang="hi">अनन्या के नाम से।</p></div>
+            <div class="bubble assistant" data-message="3"><span>PRIYA · VOICE IQ</span><p lang="hi">अनन्या के लिए कल दोपहर दो बजे, cardiology में appointment confirm कर दूँ?</p></div>
+            <div class="bubble patient" data-message="4"><span>PATIENT</span><p lang="hi">हाँ, confirm कर दीजिए।</p></div>
+            <div class="bubble assistant" data-message="5"><span>PRIYA · VOICE IQ</span><p lang="hi">आपकी appointment confirm हो गई है।</p></div>
+          </div>
+          <div class="typing-line" aria-hidden="true"><span class="typing-dots"><i></i><i></i><i></i></span><span id="demo-typing">Priya is listening</span></div>
+          <div class="demo-tasks">
+            <div class="tasks-heading"><span>BEHIND THE CONVERSATION</span><span id="tasks-count">0 / 3 completed</span></div>
+            <div class="demo-task" data-task="0"><span class="task-icon"><svg class="icon"><use href="#i-check"/></svg></span><div>Availability verified<span>Doctor schedule, leave &amp; open slots</span></div><span class="task-state">Waiting</span></div>
+            <div class="demo-task" data-task="1"><span class="task-icon"><svg class="icon"><use href="#i-check"/></svg></span><div>Patient &amp; time confirmed<span>Fresh consent before booking</span></div><span class="task-state">Waiting</span></div>
+            <div class="demo-task" data-task="2"><span class="task-icon"><svg class="icon"><use href="#i-check"/></svg></span><div>Appointment booked<span>A clear outcome for your hospital team</span></div><span class="task-state">Waiting</span></div>
+          </div>
+          <div class="window-footer demo-footer"><span id="demo-outcome">From a question to a confirmed visit.</span><div class="demo-controls" hidden><button type="button" id="demo-pause" aria-label="Pause call demonstration">Pause</button><button type="button" id="demo-replay" aria-label="Replay call demonstration"><svg class="icon"><use href="#i-phone"/></svg> Replay</button></div></div>
+          <span class="sr-only" id="demo-announcement" role="status"></span>
         </div>
-        <div class="floating-note"><span class="note-icon"><svg class="icon"><use href="#i-calendar"/></svg></span><div>A conversation becomes care.<span>From enquiry to confirmed appointment</span></div></div>
       </div>
     </section>
 
@@ -119,6 +133,6 @@
 
     <section id="contact" class="container contact-section"><div class="contact-pulse" aria-hidden="true"><svg viewBox="0 0 200 70"><path d="M0 38h66l10-24 14 45 14-34 10 13h86"/></svg></div><p class="eyebrow">LET’S WALK THROUGH YOUR WORKFLOW</p><h2>Better patient access<br>starts with a conversation.</h2><p>Bring your call volumes, booking process and follow-up challenges.<br>We’ll show you where Voice-IQ fits.</p><a class="button" href="mailto:hello@thehealthos.ai?subject=Voice-IQ%20hospital%20walkthrough&amp;body=Hello%20HealthOS%20team%2C%0A%0AI%27d%20like%20a%20Voice-IQ%20walkthrough.%0A%0AHospital%3A%20%0ACity%3A%20%0AApproximate%20daily%20calls%3A%20%0AWorkflows%20to%20discuss%3A%20%0A"><svg class="icon"><use href="#i-mail"/></svg>Book a Voice-IQ walkthrough</a><a class="contact-email" href="mailto:hello@thehealthos.ai">hello@thehealthos.ai</a></section>
   </main>
-  <footer class="site-footer container"><div class="footer-top"><a class="wordmark" href="#">Voice<span class="wordmark-iq">IQ</span><span class="brand-divider"></span><span class="parent-brand">Health<span>|</span>OS<span class="brand-ai">.ai</span></span></a><p>Hospital conversations.<br>Operational clarity.</p><a href="https://thehealthos.ai/" target="_blank" rel="noopener noreferrer">Discover HealthOS <span aria-hidden="true"></span></a></div><div class="footer-bottom"><p>© 2026 Katalist Health Technologies Pvt. Ltd.</p><span>AI voice receptionist & hospital call centre software</span><a href="#main">Back to top</a></div></footer>
+  <footer class="site-footer container"><div class="footer-top"><a class="wordmark" href="#"><img class="brand-logo" src="./Voice%20IQ%20no%20background.png" width="932" height="70" alt="Voice IQ — a product by HealthOS.ai"></a><p>Hospital conversations.<br>Operational clarity.</p><a href="https://thehealthos.ai/" target="_blank" rel="noopener noreferrer">Discover HealthOS <span aria-hidden="true"></span></a></div><div class="footer-bottom"><p>© 2026 Katalist Health Technologies Pvt. Ltd.</p><span>AI voice receptionist & hospital call centre software</span><a href="#main">Back to top</a></div></footer>
 </body>
 </html>

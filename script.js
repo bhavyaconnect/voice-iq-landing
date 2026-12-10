@@ -109,3 +109,75 @@ tabs.forEach((tab, index) => {
     }
   });
 });
+
+// An illustrative conversation only. No calls, patient data or booking API requests.
+const callDemo = document.querySelector('#call-demo');
+const demoMessages = [...callDemo.querySelectorAll('[data-message]')];
+const demoTasks = [...callDemo.querySelectorAll('[data-task]')];
+const messageViewport = document.querySelector('#demo-messages');
+const pauseDemo = document.querySelector('#demo-pause');
+const replayDemo = document.querySelector('#demo-replay');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const demoStages = [
+  ['Patient enquiry', 'Priya is checking availability', 0, 2400],
+  ['Availability verified', 'Patient is responding', 1, 3400],
+  ['Patient details received', 'Priya is confirming the details', 1, 2100],
+  ['Awaiting confirmation', 'Patient is responding', 1, 3600],
+  ['Consent received', 'Priya is completing the booking', 2, 2200],
+  ['Appointment confirmed', 'A clear next step. Ready for your team.', 3, 4000]
+];
+let demoIndex = 0;
+let demoTimer;
+let demoPaused = false;
+
+function showDemoStage() {
+  demoMessages.forEach((message, index) => { message.hidden = index > demoIndex; });
+  const [label, typing, completed] = demoStages[demoIndex];
+  document.querySelector('#demo-progress').textContent = label;
+  document.querySelector('#demo-typing').textContent = typing;
+  document.querySelector('#tasks-count').textContent = `${completed} / 3 completed`;
+  demoTasks.forEach((task, index) => {
+    const done = index < completed;
+    task.classList.toggle('is-complete', done);
+    task.querySelector('.task-state').textContent = done ? 'Done' : 'Waiting';
+  });
+  messageViewport.scrollTop = messageViewport.scrollHeight;
+  const complete = demoIndex === demoStages.length - 1;
+  callDemo.classList.toggle('demo-complete', complete);
+  pauseDemo.disabled = reducedMotion.matches;
+  document.querySelector('#demo-outcome').textContent = complete
+    ? 'Appointment confirmed. Team in the loop.'
+    : 'From a question to a confirmed visit.';
+  document.querySelector('#demo-announcement').textContent = complete
+    ? 'Example complete: availability checked, patient consent received, appointment booked. The demonstration will repeat.' : '';
+}
+function scheduleDemoStage() {
+  clearTimeout(demoTimer);
+  if (demoPaused || document.hidden || reducedMotion.matches) return;
+  demoTimer = setTimeout(() => {
+    demoIndex = (demoIndex + 1) % demoStages.length;
+    showDemoStage();
+    scheduleDemoStage();
+  }, demoStages[demoIndex][3]);
+}
+function setDemoPaused(paused) {
+  demoPaused = paused;
+  callDemo.classList.toggle('demo-paused', paused);
+  pauseDemo.textContent = paused ? 'Resume' : 'Pause';
+  pauseDemo.setAttribute('aria-label', `${paused ? 'Resume' : 'Pause'} call demonstration`);
+  scheduleDemoStage();
+}
+function restartDemo() {
+  clearTimeout(demoTimer);
+  demoIndex = reducedMotion.matches ? demoStages.length - 1 : 0;
+  messageViewport.scrollTop = 0;
+  setDemoPaused(false);
+  showDemoStage();
+}
+callDemo.classList.add('demo-enhanced');
+callDemo.querySelector('.demo-controls').hidden = false;
+pauseDemo.addEventListener('click', () => setDemoPaused(!demoPaused));
+replayDemo.addEventListener('click', restartDemo);
+document.addEventListener('visibilitychange', scheduleDemoStage);
+reducedMotion.addEventListener('change', restartDemo);
+restartDemo();
